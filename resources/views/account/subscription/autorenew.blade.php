@@ -5,12 +5,12 @@
         @if($subscription->onGracePeriod())
             Tu as désactivé le renouvellement automatique de ta cotisation.<br>
             <span class="text-danger font-weight-bold">
-                        Ton adhésion prendra fin le {{ $subscription->ends_at->format('j F Y') }}.
+                        Ton adhésion prendra fin le {{ $subscription->ends_at->translatedFormat('j F Y') }}.
                     </span>
         @else
             Le renouvellement automatique est <span class="text-success font-weight-bold">activé</span>.<br>
             Ta prochaine cotisation sera prélevée le
-            {{ Carbon\Carbon::createFromTimeStamp($subscription->asStripeSubscription()->current_period_end)->format('j F Y') }}.
+            {{ Carbon\Carbon::createFromTimeStamp($subscription->asStripeSubscription()->current_period_end)->translatedFormat('j F Y') }}.
         @endif
     </p>
 
