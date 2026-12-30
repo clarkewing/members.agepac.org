@@ -13,7 +13,7 @@
         <tbody>
         @foreach (Auth::user()->invoices() as $invoice)
             <tr>
-                <td>{{ $invoice->date()->format('j F Y') }}</td>
+                <td>{{ $invoice->date()->translatedFormat('j F Y') }}</td>
                 <td>{{ $invoice->total() }}</td>
                 <td style="width: 1px; white-space: nowrap;">
                     <a href="{{ route('subscription.invoices.show', $invoice->id) }}" target="_blank">
